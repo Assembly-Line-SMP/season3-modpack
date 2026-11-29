@@ -18,5 +18,15 @@ ServerEvents.recipes(event => {
     )
     .transitionalItem(transitional) // Set the transitional item
     .loops(4) // Set the number of loops
- 
+    event.replaceInput(
+  { output: 'createcobblestone:generator' },         // Arg 1: the filter
+  'create:brass_ingot',                    // Arg 2: the item to replace
+  Ingredient.of('create:andesite_alloy')  // Arg 3: the item to replace it with 
+  // Do /kjs hand with the items you want to use to see all their tags.
+)
+    event.recipes.create.mixing([Fluid.of('supplementaries:lumisene'), 'minecraft:black_dye'], Fluid.of('petrochem:lubricant'))
+});
+// Extra items in tags
+ServerEvents.tags('fluid', event => {
+    event.add('petrochem:diesel', 'createaddition:bioethanol')
 });
