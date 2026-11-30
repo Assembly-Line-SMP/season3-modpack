@@ -222,7 +222,9 @@ class Modrinth:
     def project_versions(self, project_id, loader, mc):
         params = {}
         if loader:
-            params["loaders"] = json.dumps([loader])
+            if not isinstance(loader, list):
+                loader = [loader]
+            params["loaders"] = json.dumps(loader)
         if mc:
             params["game_versions"] = json.dumps([mc])
         return self._request("GET", f"/project/{project_id}/version", params=params)
@@ -1240,7 +1242,7 @@ class App:
                 # (each suggestion is a mod to be added to the pack)
                 
                 # Get the latest mod version for 1.21.1 NeoForge.
-                mod_versions = self.api.project_versions(sugg[0], mc="1.21.1", loader="neoforge")
+                mod_versions = self.api.project_versions(sugg[0], mc="1.21.1", loader=["neoforge","fabric"])
                 # Get the latest version from the list of versions.
                 if mod_versions:
                     versions.append(mod_versions[0])
