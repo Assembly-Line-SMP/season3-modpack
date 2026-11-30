@@ -2181,6 +2181,36 @@
 				"https://cdn.modrinth.com/data/40FYwb4z/versions/KsfI4QsR/caelus-neoforge-7.0.1%2B1.21.1.jar"
 			],
 			"fileSize": 50235
+		},
+		{
+			"path": "mods/sliceanddice-4.3.4-neoforge.jar",
+			"hashes": {
+				"sha1": "bfcb12d13465caf6743f200fbd755b72705011e4",
+				"sha512": "18fc9c70d2958ad6a0e7106ca2a5659d664fe9d5001a02afbd0c7d6980749764fcd90203abb2b9c6d7b1c8e564e421be04dfca1aeb25974371d7deeabf4b96a3"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/GmjmRQ0A/versions/D6mQaFRW/sliceanddice-4.3.4-neoforge.jar"
+			],
+			"fileSize": 1356389
+		},
+		{
+			"path": "mods/paddlewheels-1.0.0.7.jar",
+			"hashes": {
+				"sha1": "eb204662e5e2ca9bd9023f6564098a183ee33723",
+				"sha512": "4c5478c3ad7af31c93eb7e52443c1756912eca7dbaa0b29a82d675ac45947218d407bd97618068ee73091e5b281c2edf9f5808d10b01daec230c0cd2393969e8"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/UYUbgJ0G/versions/Cpx8o5av/paddlewheels-1.0.0.7.jar"
+			],
+			"fileSize": 11307
 		}
 	],
 	"dependencies": {
