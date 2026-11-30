@@ -11,6 +11,9 @@ src/overrides/mods, same as get-hashes.py):
     python modpack_manager.py fix --newest    # ...and keep only the newest version
                                               #    of mods listed with 2+ versions
     python modpack_manager.py convert         # jars in overrides/mods -> index entries
+    python modpack_manager.py changelog HEAD~1 HEAD
+                                              # compare indexes and print Markdown
+    python modpack_manager.py changelog old.json new.json -o changelog.md
     python modpack_manager.py --index PATH --mods PATH   # custom locations
 
 Needs: Python 3.8+, `requests`. The TUI uses the stdlib `curses` module.
@@ -26,6 +29,7 @@ import json
 import locale
 import os
 import re
+import subprocess
 import sys
 import textwrap
 import time
@@ -1266,6 +1270,150 @@ def find_index(arg):
     return Path("src/modrinth.index.json")
 
 
+def read_index_source(source, repo=".", label="index"):
+    """Read an index JSON file, or a Git source such as HEAD~1 or HEAD~1:src/modrinth.index.json."""
+    path = Path(source)
+    if path.is_file():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            raise ValueError(f"Can't read {label} index {source}: {e}")
+
+    git_source = str(source)
+    if ":" not in git_source:
+        git_source = f"{git_source}:src/modrinth.index.json"
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo), "show", git_source],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+    except FileNotFoundError:
+        raise ValueError("git is not installed")
+    except subprocess.CalledProcessError as e:
+        detail = e.stderr.decode("utf-8", errors="replace").strip()
+        raise ValueError(f"Can't read {label} index '{source}': {detail or 'git show failed'}")
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Invalid JSON in {label} index '{source}': {e}")
+
+
+def changelog_entry_map(index):
+    """Map a Modrinth project ID to one index entry, with SHA1 as a fallback key."""
+    entries = {}
+    for entry in index.get("files") or []:
+        pid, _ = url_ids(entry)
+        key = pid or entry_sha1(entry)
+        if not key:
+            key = entry.get("path") or url_filename(entry)
+        if key:
+            entries[key] = entry
+    return entries
+
+
+def entry_mod_name(entry, pid, api):
+    if pid:
+        meta = api.pmeta(pid)
+        if meta and meta.get("title"):
+            return meta["title"]
+        return pid
+    return Path(entry.get("path") or url_filename(entry)).stem
+
+
+def entry_version(entry, api):
+    sha = entry_sha1(entry)
+    meta = api.vmeta(sha) if sha else None
+    if meta:
+        if meta.get("version_number"):
+            return str(meta["version_number"])
+        if meta.get("name"):
+            return str(meta["name"])
+    return Path(entry.get("path") or url_filename(entry)).name
+
+
+def generate_changelog(old_source, new_source, api, repo="."):
+    old = read_index_source(old_source, repo=repo, label="old")
+    new = read_index_source(new_source, repo=repo, label="new")
+    old_entries = changelog_entry_map(old)
+    new_entries = changelog_entry_map(new)
+
+    old_keys = set(old_entries)
+    new_keys = set(new_entries)
+    project_ids = sorted({
+        pid
+        for entry in list(old_entries.values()) + list(new_entries.values())
+        for pid, _ in [url_ids(entry)]
+        if pid
+    })
+    hashes = [
+        sha
+        for entry in list(old_entries.values()) + list(new_entries.values())
+        for sha in [entry_sha1(entry)]
+        if sha
+    ]
+    api.ensure_versions(hashes)
+    api.ensure_projects(project_ids)
+
+    def name(key, entry):
+        pid = key if key in project_ids else None
+        return entry_mod_name(entry, pid, api)
+
+    added = []
+    removed = []
+    updated = []
+    for key in sorted(new_keys - old_keys):
+        entry = new_entries[key]
+        added.append((name(key, entry), entry_version(entry, api)))
+    for key in sorted(old_keys - new_keys):
+        entry = old_entries[key]
+        removed.append((name(key, entry), entry_version(entry, api)))
+    for key in sorted(old_keys & new_keys):
+        old_entry = old_entries[key]
+        new_entry = new_entries[key]
+        old_sha = entry_sha1(old_entry)
+        new_sha = entry_sha1(new_entry)
+        if old_sha and new_sha and old_sha != new_sha:
+            updated.append((
+                name(key, new_entry),
+                entry_version(old_entry, api),
+                entry_version(new_entry, api),
+            ))
+
+    def sort_rows(rows):
+        return sorted(rows, key=lambda row: row[0].lower())
+
+    old_version = old.get("versionId") or str(old_source)
+    new_version = new.get("versionId") or str(new_source)
+    lines = [
+        f"# Changelog: {old_version} -> {new_version}",
+        "",
+        f"Compared **{old_source}** with **{new_source}**.",
+        "",
+    ]
+    sections = (
+        ("## Added", "None.", ["| Mod | Version |", "|---|---|"],
+         [(r[0], r[1]) for r in sort_rows(added)]),
+        ("## Updated", "None.", ["| Mod | From | To |", "|---|---|---|"],
+         [(r[0], r[1], r[2]) for r in sort_rows(updated)]),
+        ("## Removed", "None.", ["| Mod | Version |", "|---|---|"],
+         [(r[0], r[1]) for r in sort_rows(removed)]),
+    )
+    for heading, empty, header, rows in sections:
+        lines.append(heading)
+        lines.append("")
+        if not rows:
+            lines.append(empty)
+        else:
+            lines.extend(header)
+            for row in rows:
+                escaped = [str(value).replace("|", "\\|").replace("\n", " ") for value in row]
+                lines.append("| " + " | ".join(escaped) + " |")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def run_cli(cmd, pack, api, newest):
     if cmd == "check":
         a = analyze(pack.files)
@@ -1293,11 +1441,32 @@ def run_cli(cmd, pack, api, newest):
 
 def main():
     ap = argparse.ArgumentParser(description="TUI manager for a Modrinth modpack source tree.")
-    ap.add_argument("command", nargs="?", default="tui", choices=["tui", "check", "fix", "convert"])
+    ap.add_argument("command", nargs="?", default="tui", choices=["tui", "check", "fix", "convert", "changelog"])
+    ap.add_argument("old", nargs="?", help="changelog: old index JSON path or Git revision")
+    ap.add_argument("new", nargs="?", help="changelog: new index JSON path or Git revision")
     ap.add_argument("--index", help="path to modrinth.index.json (default: src/modrinth.index.json)")
     ap.add_argument("--mods", help="path to overrides/mods (default: next to the index)")
     ap.add_argument("--newest", action="store_true", help="with 'fix': keep only the newest version of each mod")
+    ap.add_argument("--output", "-o", help="changelog: output Markdown file (default: stdout)")
     args = ap.parse_args()
+
+    if args.command == "changelog":
+        if not args.old or not args.new:
+            ap.error("changelog requires OLD and NEW indexes")
+        api = Modrinth()
+        try:
+            markdown = generate_changelog(args.old, args.new, api)
+        except (ValueError, ApiError) as e:
+            sys.exit(str(e))
+        if args.output:
+            try:
+                Path(args.output).write_text(markdown, encoding="utf-8")
+            except OSError as e:
+                sys.exit(f"Can't write {args.output}: {e}")
+            print(f"wrote {args.output}")
+        else:
+            print(markdown, end="")
+        return
 
     index_path = find_index(args.index)
     if not index_path.is_file():
