@@ -18,5 +18,16 @@ ServerEvents.recipes(event => {
     )
     .transitionalItem(transitional) // Set the transitional item
     .loops(4) // Set the number of loops
- 
+ event.replaceInput(
+  { output: 'createpropulsion:solid_burner' },         // Arg 1: the filter
+  'minecraft:blast_furnace',                    // Arg 2: the item to replace
+  Ingredient.of('create:blaze_burner')  // Arg 3: the item to replace it with 
+  // Do /kjs hand with the items you want to use to see all their tags.
+)
+event.replaceInput(
+  { output: 'createpropulsion:liquid_burner' },         // Arg 1: the filter
+  'minecraft:blast_furnace',                    // Arg 2: the item to replace
+  Ingredient.of('create:blaze_burner')  // Arg 3: the item to replace it with 
+  // Do /kjs hand with the items you want to use to see all their tags.
+)
 });
