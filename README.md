@@ -14,3 +14,7 @@ Git revisions default to `src/modrinth.index.json`. You can also compare two JSO
 ```bash
 python3 modpackmanager.py changelog old/modrinth.index.json new/modrinth.index.json -o changelog.md
 ```
+
+# Other mods
+This modpack currently uses a [patched version](https://github.com/Cha0sCollective/CreateNumismatics/tree/fix/sub-account-client-rename) of Create Numismatics, 
+which [fixes](https://github.com/Layers-of-Railways/CreateNumismatics/pull/176) a [bug](https://github.com/Layers-of-Railways/CreateNumismatics/issues/166). 
