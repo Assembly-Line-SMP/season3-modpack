@@ -1246,10 +1246,11 @@ class App:
                 # (each suggestion is a mod to be added to the pack)
                 
                 # Get the latest mod version for 1.21.1 NeoForge.
-                mod_versions = self.api.project_versions(sugg[0], mc="1.21.1", loader=["neoforge","fabric"])
-                # Get the latest version from the list of versions.
+                mod_versions = self.api.project_versions(sugg[0], mc="1.21.1", loader=["neoforge"])
+                if not mod_versions:
+                    mod_versions = self.api.project_versions(sugg[0], mc="1.21.1", loader=["fabric"])
                 if mod_versions:
-                    versions.append(mod_versions[0])
+                    versions.append(best_version(mod_versions))
                 else:
                     show_text(self.scr, "Error", [f"No versions found for {sugg[0]}"])
                     continue
