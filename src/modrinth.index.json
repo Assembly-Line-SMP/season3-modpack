@@ -1,7 +1,7 @@
 {
 	"game": "minecraft",
 	"formatVersion": 1,
-	"versionId": "3.3.0",
+	"versionId": "3.4.0",
 	"name": "Assembly Line SMP S3",
 	"summary": "Official modpack of the Assembly Line SMP. S3",
 	"files": [
@@ -2211,6 +2211,186 @@
 				"https://cdn.modrinth.com/data/UYUbgJ0G/versions/Cpx8o5av/paddlewheels-1.0.0.7.jar"
 			],
 			"fileSize": 11307
+		},
+		{
+			"path": "mods/drivebywire-0.3.0.jar",
+			"hashes": {
+				"sha1": "b8b01f1e2d6fad22c3fa5f4a566262edbb9fda16",
+				"sha512": "09e5cac69600e20e56a9bb66d2c1fd60ff36906f47b86bc1dc27efb1624c671f61bca3c774e08d2c28b59839a914ac067f4d97b304a5ac543a7c016756a46952"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/KsqvI0hD/versions/zdSwg9kS/drivebywire-0.3.0.jar"
+			],
+			"fileSize": 273170
+		},
+		{
+			"path": "mods/elytratrims-neoforge-3.10.1+1.21.1.jar",
+			"hashes": {
+				"sha1": "c8442723202c5cb03f3f72b2649bb5b93cc8fef9",
+				"sha512": "3c226988db9cf0af879c6dcc5d0fd32bdd1fedd613a005ebf1a1f13633c3f4e2afd47876d665c84e1a0e36e94efe00fc2deee359d7038e3cbd116395bd522382"
+			},
+			"env": {
+				"client": "optional",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/XpzGz7KD/versions/mJHFiDwZ/elytratrims-neoforge-3.10.1%2B1.21.1.jar"
+			],
+			"fileSize": 710521
+		},
+		{
+			"path": "mods/hostile_skies-0.3.0.jar",
+			"hashes": {
+				"sha1": "f2c7af75a34a3bf6b522e684a26e109e1374ba0f",
+				"sha512": "5bf3b5f3e42a03f4b67dbda49394b3629029fe611bbed9277afa995f1bca5dc22cf25ee0dd82c8ee313a614eb664a371ce5a7841c7e6abc6ea0d842f5077e400"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/78hqRjWm/versions/4ksgKq8K/hostile_skies-0.3.0.jar"
+			],
+			"fileSize": 9719238
+		},
+		{
+			"path": "mods/power-components-1.3.0.jar",
+			"hashes": {
+				"sha1": "29c65bbba06ce84cb4bd3e23644b548105f03655",
+				"sha512": "6b82f1ad6906ed2d64318ca73eb4df553b55c7be203cd5343bcb5446e420c643c0af1fc65618444546bc433cfcfc26763399fd4c9a6d00a6b4c14b68efcdcbf0"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/EuJEE6yz/versions/W3GV5Ldp/power-components-1.3.0.jar"
+			],
+			"fileSize": 165724
+		},
+		{
+			"path": "mods/powerchip-2.1.2.jar",
+			"hashes": {
+				"sha1": "3e7367d5f15561294cdfc9b0cd5836f80f017000",
+				"sha512": "e760d02207048eece835f4e8f600b5ba8a995029905fa86d9b34a1910ceaa3c108fdca33a0e75ab01e0ea6fef4517e3a069c2faa7d038802a751e8c36bdd49ca"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/xjCy9IA8/versions/YIxQG5Q4/powerchip-2.1.2.jar"
+			],
+			"fileSize": 154683
+		},
+		{
+			"path": "mods/create-aeronautics-lift-patch-1.1.0.jar",
+			"hashes": {
+				"sha1": "1baa3312d1b29414dd41a77ed5c665bbbd63cf44",
+				"sha512": "149484359f8fef802cb9e7796167d1e0e8a328cbed1d66f0fe3b5fedae420f2dbbbe0430675d192bd23adf2fbc613be5a590e1d2c6c223589403d63e32fe5524"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/wEWnF0xx/versions/b5GqYXEI/create-aeronautics-lift-patch-1.1.0.jar"
+			],
+			"fileSize": 6360
+		},
+		{
+			"path": "mods/interiors-1.21.1-neoforge-0.6.1.jar",
+			"hashes": {
+				"sha1": "a558777ef4510da2f4d32ca3da6ac7384c9a9940",
+				"sha512": "68b0d915e41fb0ce9d12a8c580d688a604770ded2b21e963058aa6d80cbc5661c481416d051a541395b5c79f461edcb658046e53cfcfb405179a450662ed01b5"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/r4Knci2k/versions/gBrfZy6S/interiors-1.21.1-neoforge-0.6.1.jar"
+			],
+			"fileSize": 486912
+		},
+		{
+			"path": "mods/chipped-neoforge-1.21.1-4.0.2.jar",
+			"hashes": {
+				"sha1": "6f5395f58139802edfde7cb9170279f92f291971",
+				"sha512": "f3083b01267e7c674c4b42f45a317c93ee7723443cba2051fe5bc593638b533b0fe90699e2101661c934dff458eab693cce4e188533bfe977778c249563a2fa5"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/BAscRYKm/versions/eqVowbGc/chipped-neoforge-1.21.1-4.0.2.jar"
+			],
+			"fileSize": 15020578
+		},
+		{
+			"path": "mods/athena-neoforge-1.21.1-4.0.6.jar",
+			"hashes": {
+				"sha1": "4bcbdf388bd5e387beca7c627224aac33584b55b",
+				"sha512": "ab40a306a26ce834daae921a1e87768cd2538a4bfe27a4480f97af854084cc334e7416b1bd0b7583834a32a86951283f29fd4b1df7b98a967a6b26a3ec05e2cf"
+			},
+			"env": {
+				"client": "required",
+				"server": "unsupported"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/b1ZV3DIJ/versions/dJgL278E/athena-neoforge-1.21.1-4.0.6.jar"
+			],
+			"fileSize": 99944
+		},
+		{
+			"path": "mods/resourcefullib-neoforge-1.21-3.0.12.jar",
+			"hashes": {
+				"sha1": "24389c8e48ff0e8594e4686b750c494c66a5f8df",
+				"sha512": "a9d20e345faa9bcb297bd95ac9524205834804d1bb13518397dd4f7f62b352b08c3339ee7f7870d3669078ceeb33d5c31ea527aecce4b31d62ec1ff7d8b562c8"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar"
+			],
+			"fileSize": 484332
+		},
+		{
+			"path": "mods/create_walking_steel-2.0.1.jar",
+			"hashes": {
+				"sha1": "6a0e4001da2f65fe699362503178a929dfe558de",
+				"sha512": "53a59cd27c4e89d8caaa1a6a85d44494e31b590c8e6d41f30ad4b2cd41ce0c6fd8f8b66b375b71fd2f08abe94d5d28c26efa4c7a16b60abc7d6b9d6ff05057a2"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/YDfSQUPe/versions/evM5nEkM/create_walking_steel-2.0.1.jar"
+			],
+			"fileSize": 499808
+		},
+		{
+			"path": "mods/exposure-neoforge-1.21.1-1.9.21.jar",
+			"hashes": {
+				"sha1": "6964c32c57f27297d2d773b2ff6d43b3807fa32a",
+				"sha512": "920602f69d1b115956553a351538a0d75b48fc7a2df3a0c8c9c83b7f046d32a46c7b77ad530f9e4119d3b6e4ed405f76133aedbf3135e5ece12435e14a84fef4"
+			},
+			"env": {
+				"client": "required",
+				"server": "required"
+			},
+			"downloads": [
+				"https://cdn.modrinth.com/data/hB899VmG/versions/tjX0GpFW/exposure-neoforge-1.21.1-1.9.21.jar"
+			],
+			"fileSize": 2206630
 		}
 	],
 	"dependencies": {
