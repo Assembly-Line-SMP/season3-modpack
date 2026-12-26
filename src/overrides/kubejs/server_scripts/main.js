@@ -18,5 +18,9 @@ ServerEvents.recipes(event => {
     )
     .transitionalItem(transitional) // Set the transitional item
     .loops(4) // Set the number of loops
- 
+    
+    event.shapeless(Item.of('green_dye', 2), ['yellow_dye', 'blue_dye'])
+
+    event.remove({id: 'createpropulsion:crushing/scorchia'})
+    event.remove({id: 'create:compacting/diamond'})
 });
